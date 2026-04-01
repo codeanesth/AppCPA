@@ -1,0 +1,202 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.app{font-family:var(--font-sans);padding:.75rem 0;max-width:520px;margin:0 auto}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.prog-wrap{flex:1;margin:0 10px;height:6px;background:var(--color-border-tertiary);border-radius:3px;overflow:hidden}
+.prog-bar{height:100%;background:var(--color-text-primary);border-radius:3px;transition:width .3s}
+.prog-txt{font-size:11px;color:var(--color-text-tertiary);min-width:36px;text-align:right}
+.new-btn{font-size:11px;padding:4px 10px;border-radius:6px;border:1px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-secondary);cursor:pointer}
+.new-btn:hover{color:var(--color-text-primary)}
+.section{margin-bottom:8px;border:1px solid var(--color-border-tertiary);border-radius:10px;overflow:hidden}
+.sec-head{display:flex;align-items:center;gap:8px;padding:9px 12px;cursor:pointer;background:var(--color-background-secondary);user-select:none}
+.sec-head:hover{background:var(--color-background-primary)}
+.sec-icon{font-size:15px;line-height:1}
+.sec-name{font-size:13px;font-weight:500;color:var(--color-text-primary);flex:1}
+.sec-count{font-size:11px;color:var(--color-text-tertiary);margin-right:4px}
+.sec-arr{font-size:10px;color:var(--color-text-tertiary);transition:transform .2s}
+.sec-arr.open{transform:rotate(90deg)}
+.sec-body{display:none;padding:4px 0 6px}
+.sec-body.open{display:block}
+.item{display:flex;align-items:flex-start;gap:9px;padding:5px 12px 5px 14px;cursor:pointer;transition:background .1s}
+.item:hover{background:var(--color-background-secondary)}
+.item input{margin-top:2px;flex-shrink:0;cursor:pointer;accent-color:var(--color-text-primary)}
+.item-text{font-size:13px;color:var(--color-text-primary);line-height:1.45;flex:1}
+.item-text.done{color:var(--color-text-tertiary);text-decoration:line-through}
+.warn-tag{display:inline-block;font-size:10px;font-weight:500;background:#FCEBEB;color:#A32D2D;border-radius:4px;padding:1px 5px;margin-left:5px;vertical-align:middle}
+.crit-tag{display:inline-block;font-size:10px;font-weight:500;background:#FAEEDA;color:#633806;border-radius:4px;padding:1px 5px;margin-left:5px;vertical-align:middle}
+@media(prefers-color-scheme:dark){
+  .warn-tag{background:#501313;color:#F7C1C1}
+  .crit-tag{background:#412402;color:#FAC775}
+}
+.sec-done .sec-name{color:var(--color-text-success)}
+.sec-done .sec-head{border-left:3px solid var(--color-border-success)}
+.summary{background:var(--color-background-secondary);border:1px solid var(--color-border-tertiary);border-radius:10px;padding:14px 16px;margin-top:4px;display:none}
+.summary.show{display:block}
+.sum-title{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:8px}
+.sum-miss{font-size:12px;color:var(--color-text-danger);line-height:1.6}
+.sum-ok{font-size:12px;color:var(--color-text-success)}
+.sum-btn{margin-top:10px;font-size:12px;padding:5px 12px;border-radius:7px;border:1px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-secondary);cursor:pointer}
+</style>
+<div class="app">
+  <div class="topbar">
+    <span style="font-size:12px;font-weight:500;color:var(--color-text-primary)">CPA — checklist</span>
+    <div class="prog-wrap"><div class="prog-bar" id="progBar" style="width:0%"></div></div>
+    <span class="prog-txt" id="progTxt">0 %</span>
+    <button class="new-btn" onclick="newConsult()">↺ Nouveau patient</button>
+  </div>
+  <div id="sections"></div>
+  <div class="summary" id="summary">
+    <div class="sum-title">Points non cochés</div>
+    <div id="sumMiss"></div>
+  </div>
+</div>
+<script>
+const data = [
+  { id:'s1', icon:'👤', name:'Identité & motif',
+    items:[
+      {id:'a1', t:'Nom, prénom, date de naissance'},
+      {id:'a2', t:'Intervention prévue + date confirmée'},
+      {id:'a3', t:'Chirurgien et côté / site opératoire'},
+    ]
+  },
+  { id:'s2', icon:'🫀', name:'Antécédents médicaux',
+    items:[
+      {id:'b1', t:'Cardio-vasculaire (HTA, coronaire, FA, IC)'},
+      {id:'b2', t:'Respiratoire (BPCO, asthme, SAOS)', w:'SAOS'},
+      {id:'b3', t:'Diabète — type + traitement', c:'traitement ou régime seul : conclure'},
+      {id:'b4', t:'RGO / pyrosis / estomac plein', w:'ISR si +'},
+      {id:'b5', t:'Neurologique / psychiatrique'},
+      {id:'b6', t:'Tabac, alcool, substances'},
+      {id:'b7', t:'ATCD anesthésiques — complications ?'},
+    ]
+  },
+  { id:'s3', icon:'💊', name:'Traitements & Allergies',
+    items:[
+      {id:'c1', t:'Liste complète des médicaments'},
+      {id:'c2', t:'Allergies médicamenteuses', w:'OBLIGATOIRE'},
+      {id:'c3', t:'Allergie latex / iode / autre'},
+      {id:'c4', t:'Anticoagulants / antiagrégants', c:'arrêt selon protocole'},
+      {id:'c5', t:'Metformine', c:'arrêt 48h si produit de contraste'},
+      {id:'c6', t:'IEC / ARA2 / diurétiques', c:'arrêt J0 matin selon protocole'},
+      {id:'c7', t:'Décision explicite J0 : ce qu\'on prend / arrête'},
+    ]
+  },
+  { id:'s4', icon:'🔦', name:'Examen des VAS & clinique',
+    items:[
+      {id:'d1', t:'Poids / taille / IMC'},
+      {id:'d2', t:'Ouverture buccale + Mallampati', w:'tracer'},
+      {id:'d3', t:'Distance thyro-mentonnière'},
+      {id:'d4', t:'Mobilité cervicale'},
+      {id:'d5', t:'Prothèses dentaires (haut / bas) ou dents fragiles'},
+      {id:'d6', t:'Auscultation cardio-pulmonaire'},
+      {id:'d7', t:'Tension artérielle (noter valeurs)'},
+    ]
+  },
+  { id:'s5', icon:'🧪', name:'Bilan paraclinique',
+    items:[
+      {id:'e1', t:'NFS / plaquettes'},
+      {id:'e2', t:'Iono / créatinine / clairance'},
+      {id:'e3', t:'Glycémie récente ou HbA1c < 3 mois', c:'si diabète'},
+      {id:'e4', t:'TP / TCA si anticoagulant'},
+      {id:'e5', t:'ECG si > 45 ans ou ATCD cardio'},
+      {id:'e6', t:'Bilan complet ou manque à préciser'},
+    ]
+  },
+  { id:'s6', icon:'📋', name:'Information & consignes',
+    items:[
+      {id:'f1', t:'Type d\'anesthésie expliqué (AG / ALR / séda)'},
+      {id:'f2', t:'Jeûne : solides 6h, liquides clairs 2h', w:'heure limite précise'},
+      {id:'f3', t:'Heure d\'arrivée à la clinique'},
+      {id:'f4', t:'Médicaments à prendre J0 matin (gorgée d\'eau)'},
+      {id:'f5', t:'Accompagnant obligatoire au retour'},
+      {id:'f6', t:'24h post-op : pas de voiture, pas de décisions'},
+      {id:'f7', t:'Questions du patient ?'},
+    ]
+  },
+];
+
+let state = {};
+let open = {s1:true};
+
+function allItems(){return data.flatMap(s=>s.items)}
+function countChecked(){return allItems().filter(i=>state[i.id]).length}
+function countTotal(){return allItems().length}
+
+function updateProgress(){
+  const p=Math.round(countChecked()/countTotal()*100);
+  document.getElementById('progBar').style.width=p+'%';
+  document.getElementById('progTxt').textContent=p+'%';
+  updateSummary();
+}
+
+function updateSummary(){
+  const missed=allItems().filter(i=>!state[i.id]);
+  const el=document.getElementById('summary');
+  const miss=document.getElementById('sumMiss');
+  if(countChecked()===countTotal()){
+    el.classList.add('show');
+    miss.innerHTML='<span class="sum-ok">✓ Tous les points ont été abordés.</span>';
+  } else if(countChecked()>countTotal()*0.5){
+    el.classList.add('show');
+    miss.innerHTML=missed.map(i=>{
+      const s=data.find(s=>s.items.find(x=>x.id===i.id));
+      return `<div>• <b>${s.name}</b> — ${i.t}</div>`;
+    }).join('');
+  } else {
+    el.classList.remove('show');
+  }
+}
+
+function toggle(id){
+  state[id]=!state[id];
+  render();
+}
+
+function toggleSection(sid){
+  open[sid]=!open[sid];
+  render();
+}
+
+function render(){
+  const cont=document.getElementById('sections');
+  cont.innerHTML='';
+  data.forEach(s=>{
+    const sItems=s.items;
+    const ticked=sItems.filter(i=>state[i.id]).length;
+    const allDone=ticked===sItems.length;
+    const isOpen=open[s.id];
+    const sec=document.createElement('div');
+    sec.className='section'+(allDone?' sec-done':'');
+    sec.innerHTML=`
+      <div class="sec-head" onclick="toggleSection('${s.id}')">
+        <span class="sec-icon">${s.icon}</span>
+        <span class="sec-name">${s.name}</span>
+        <span class="sec-count">${ticked}/${sItems.length}</span>
+        <span class="sec-arr${isOpen?' open':''}">▶</span>
+      </div>
+      <div class="sec-body${isOpen?' open':''}">
+        ${sItems.map(it=>`
+          <div class="item" onclick="toggle('${it.id}')">
+            <input type="checkbox" ${state[it.id]?'checked':''} onclick="event.stopPropagation();toggle('${it.id}')">
+            <span class="item-text${state[it.id]?' done':''}">${it.t}${it.w?`<span class="warn-tag">⚠ ${it.w}</span>`:''}${it.c?`<span class="crit-tag">${it.c}</span>`:''}</span>
+          </div>
+        `).join('')}
+      </div>
+    `;
+    cont.appendChild(sec);
+  });
+  updateProgress();
+}
+
+function newConsult(){
+  if(countChecked()===0||confirm('Réinitialiser pour un nouveau patient ?')){
+    state={};
+    open={s1:true};
+    render();
+    document.getElementById('summary').classList.remove('show');
+  }
+}
+
+render();
+</script>
