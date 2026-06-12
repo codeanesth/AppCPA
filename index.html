@@ -3,57 +3,38 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AppCPA — Consultation Pré-Anesthésique</title>
+<title>AppCPA — Accueil</title>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
     --bg: #f5f6f8;
     --surface: #ffffff;
-    --surface2: #f0f1f4;
     --border: #e2e4ea;
-    --border2: #d0d3dc;
     --text: #1a1d23;
     --text2: #5a5f6e;
     --text3: #9298a8;
     --accent: #2563eb;
     --accent-bg: #eff4ff;
-    --success: #16a34a;
-    --success-bg: #f0fdf4;
-    --warn-bg: #fef3c7;
-    --warn: #92400e;
-    --danger-bg: #fef2f2;
-    --danger: #991b1b;
-    --orange-bg: #fff7ed;
-    --orange: #9a3412;
-    --asa1: #16a34a;
-    --asa2: #2563eb;
-    --asa3: #d97706;
-    --asa4: #dc2626;
-    --radius: 10px;
-    --shadow: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.06);
+    --green: #16a34a;
+    --green-bg: #f0fdf4;
+    --purple: #7c3aed;
+    --purple-bg: #f5f3ff;
+    --radius: 14px;
+    --shadow: 0 2px 8px rgba(0,0,0,.08), 0 1px 3px rgba(0,0,0,.06);
   }
 
   @media (prefers-color-scheme: dark) {
     :root {
       --bg: #0f1117;
       --surface: #1a1d25;
-      --surface2: #22262f;
       --border: #2e3340;
-      --border2: #3a3f4e;
       --text: #e8eaf0;
       --text2: #9298a8;
       --text3: #5a5f6e;
-      --accent: #3b82f6;
       --accent-bg: #1e2a45;
-      --success: #22c55e;
-      --success-bg: #0d2818;
-      --warn-bg: #2d2208;
-      --warn: #fbbf24;
-      --danger-bg: #2d0a0a;
-      --danger: #f87171;
-      --orange-bg: #2d1500;
-      --orange: #fb923c;
+      --green-bg: #0d2818;
+      --purple-bg: #1e1040;
     }
   }
 
@@ -62,878 +43,95 @@
     background: var(--bg);
     color: var(--text);
     min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
   }
 
-  /* ── HEADER ── */
-  .header {
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    padding: 0 16px;
-    position: sticky; top: 0; z-index: 100;
-  }
-  .header-top {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 10px 0 6px;
-  }
-  .logo { font-size: 15px; font-weight: 700; color: var(--text); letter-spacing: -.3px; }
+  .logo { font-size: 22px; font-weight: 800; letter-spacing: -.5px; margin-bottom: 4px; }
   .logo span { color: var(--accent); }
-  .asa-badge {
-    font-size: 12px; font-weight: 600; padding: 3px 10px;
-    border-radius: 20px; border: 1.5px solid var(--border2);
-    color: var(--text2); transition: all .3s;
-  }
-  .asa-badge.asa1 { background: var(--success-bg); color: var(--asa1); border-color: var(--asa1); }
-  .asa-badge.asa2 { background: var(--accent-bg); color: var(--asa2); border-color: var(--asa2); }
-  .asa-badge.asa3 { background: var(--warn-bg); color: var(--asa3); border-color: var(--asa3); }
-  .asa-badge.asa4 { background: var(--danger-bg); color: var(--asa4); border-color: var(--asa4); }
 
-  /* ── TABS ── */
-  .tabs { display: flex; gap: 2px; }
-  .tab {
-    padding: 8px 14px 10px;
-    font-size: 13px; font-weight: 500;
-    color: var(--text3); cursor: pointer;
-    border-bottom: 2px solid transparent;
-    transition: all .15s; user-select: none;
-    white-space: nowrap;
+  .subtitle {
+    font-size: 13px; color: var(--text3);
+    margin-bottom: 36px; text-align: center;
   }
-  .tab:hover { color: var(--text2); }
-  .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
 
-  /* ── PROGRESS BAR ── */
-  .progress-wrap {
-    background: var(--surface); border-bottom: 1px solid var(--border);
-    padding: 8px 16px;
+  .question {
+    font-size: 15px; font-weight: 600; color: var(--text2);
+    margin-bottom: 16px; text-align: center;
   }
-  .progress-row { display: flex; align-items: center; gap: 10px; }
-  .prog-track { flex: 1; height: 5px; background: var(--border); border-radius: 3px; overflow: hidden; }
-  .prog-fill { height: 100%; background: var(--accent); border-radius: 3px; transition: width .3s; }
-  .prog-label { font-size: 11px; color: var(--text3); min-width: 38px; text-align: right; }
-  .new-btn {
-    font-size: 11px; padding: 4px 10px; border-radius: 6px;
-    border: 1px solid var(--border2); background: var(--surface2);
-    color: var(--text2); cursor: pointer;
-  }
-  .new-btn:hover { color: var(--text); }
 
-  /* ── MAIN ── */
-  .main { max-width: 560px; margin: 0 auto; padding: 14px 12px 60px; }
+  .cards { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 400px; }
 
-  /* ── SECTIONS (checklist) ── */
-  .section {
-    margin-bottom: 8px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    overflow: hidden;
+  .card {
+    display: flex; align-items: center; gap: 16px;
+    padding: 18px 20px;
     background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    text-decoration: none; color: inherit;
     box-shadow: var(--shadow);
+    transition: transform .12s, box-shadow .12s, border-color .12s, background .12s;
   }
-  .sec-head {
-    display: flex; align-items: center; gap: 8px;
-    padding: 10px 12px; cursor: pointer;
-    background: var(--surface2); user-select: none;
-  }
-  .sec-head:hover { background: var(--surface); }
-  .sec-icon { font-size: 16px; }
-  .sec-name { font-size: 13px; font-weight: 600; color: var(--text); flex: 1; }
-  .sec-count { font-size: 11px; color: var(--text3); margin-right: 4px; }
-  .sec-arr { font-size: 10px; color: var(--text3); transition: transform .2s; }
-  .sec-arr.open { transform: rotate(90deg); }
-  .sec-body { display: none; }
-  .sec-body.open { display: block; }
-  .section.sec-done .sec-name { color: var(--success); }
-  .section.sec-done .sec-head { border-left: 3px solid var(--success); }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,.12); }
 
-  /* ── ITEMS ── */
-  .item {
-    display: flex; align-items: flex-start; gap: 10px;
-    padding: 7px 12px 7px 14px;
-    border-top: 1px solid var(--border);
-    cursor: pointer; transition: background .1s;
-  }
-  .item:hover { background: var(--surface2); }
-  .item input[type=checkbox] {
-    margin-top: 2px; flex-shrink: 0; cursor: pointer;
-    accent-color: var(--accent); width: 14px; height: 14px;
-  }
-  .item-main { flex: 1; }
-  .item-text { font-size: 13px; color: var(--text); line-height: 1.45; }
-  .item-text.done { color: var(--text3); text-decoration: line-through; }
-  .tags { margin-top: 2px; display: flex; flex-wrap: wrap; gap: 4px; }
-  .tag-warn {
-    font-size: 10px; font-weight: 500; padding: 1px 6px; border-radius: 4px;
-    background: var(--danger-bg); color: var(--danger);
-  }
-  .tag-crit {
-    font-size: 10px; font-weight: 500; padding: 1px 6px; border-radius: 4px;
-    background: var(--orange-bg); color: var(--orange);
-  }
-  .info-btn {
-    flex-shrink: 0; width: 18px; height: 18px; border-radius: 50%;
-    border: 1px solid var(--border2); background: var(--surface2);
-    color: var(--text3); font-size: 10px; font-weight: 700;
-    cursor: pointer; display: flex; align-items: center; justify-content: center;
-    margin-top: 1px; transition: all .15s;
-  }
-  .info-btn:hover { background: var(--accent-bg); color: var(--accent); border-color: var(--accent); }
-  .info-panel {
-    display: none; margin: 0 12px 8px 36px;
-    background: var(--accent-bg); border: 1px solid var(--accent);
-    border-radius: 7px; padding: 9px 11px;
-    font-size: 12px; color: var(--text2); line-height: 1.55;
-    border-left: 3px solid var(--accent);
-  }
-  .info-panel.show { display: block; }
-  .info-panel strong { color: var(--text); }
-  .info-panel .pearl {
-    margin-top: 5px; padding: 4px 8px; border-radius: 5px;
-    background: var(--warn-bg); color: var(--warn); font-size: 11px;
-  }
+  .card.medecin:hover    { border-color: var(--accent);  background: var(--accent-bg); }
+  .card.soignant:hover   { border-color: var(--green);   background: var(--green-bg); }
+  .card.secretaire:hover { border-color: var(--purple);  background: var(--purple-bg); }
 
-  /* ── ALERT DYNAMIQUE ── */
-  .dyn-alert {
-    display: none; margin: 0 0 8px;
-    padding: 10px 13px; border-radius: var(--radius);
-    border: 1px solid var(--danger); background: var(--danger-bg);
-    font-size: 12px; color: var(--danger); line-height: 1.5;
-  }
-  .dyn-alert.show { display: flex; gap: 8px; }
-  .dyn-alert b { font-weight: 600; }
+  .card-icon { font-size: 32px; flex-shrink: 0; line-height: 1; }
+  .card-body { flex: 1; }
+  .card-title { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+  .card.medecin    .card-title { color: var(--accent); }
+  .card.soignant   .card-title { color: var(--green); }
+  .card.secretaire .card-title { color: var(--purple); }
+  .card-desc { font-size: 12px; color: var(--text2); line-height: 1.45; }
+  .card-arrow { font-size: 18px; color: var(--text3); flex-shrink: 0; }
 
-  /* ── SUMMARY ── */
-  .summary {
-    display: none; margin-top: 8px;
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 14px 16px;
-    box-shadow: var(--shadow);
-  }
-  .summary.show { display: block; }
-  .sum-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 8px; }
-  .sum-miss { font-size: 12px; color: var(--danger); line-height: 1.7; }
-  .sum-ok { font-size: 12px; color: var(--success); }
-
-  /* ── VIEW TOGGLING ── */
-  .view { display: none; }
-  .view.active { display: block; }
-
-  /* ── QUESTIONNAIRE ── */
-  .q-card {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 16px; margin-bottom: 12px;
-    box-shadow: var(--shadow);
-  }
-  .q-card-title {
-    font-size: 13px; font-weight: 600; color: var(--text);
-    margin-bottom: 12px; display: flex; align-items: center; gap: 7px;
-  }
-  .q-row { margin-bottom: 11px; }
-  .q-label { font-size: 12px; color: var(--text2); margin-bottom: 4px; font-weight: 500; }
-  .q-input, .q-select, .q-textarea {
-    width: 100%; padding: 7px 10px; font-size: 13px;
-    border: 1px solid var(--border2); border-radius: 7px;
-    background: var(--surface2); color: var(--text);
-    outline: none; transition: border .15s;
-    font-family: inherit;
-  }
-  .q-input:focus, .q-select:focus, .q-textarea:focus {
-    border-color: var(--accent); background: var(--surface);
-  }
-  .q-textarea { resize: vertical; min-height: 60px; }
-  .q-radio-group { display: flex; flex-wrap: wrap; gap: 6px; }
-  .q-radio {
-    display: flex; align-items: center; gap: 5px;
-    padding: 5px 10px; border-radius: 6px;
-    border: 1px solid var(--border2); cursor: pointer;
-    font-size: 12px; color: var(--text2);
-    background: var(--surface2); transition: all .15s;
-  }
-  .q-radio input { cursor: pointer; accent-color: var(--accent); }
-  .q-radio:has(input:checked) {
-    background: var(--accent-bg); border-color: var(--accent); color: var(--accent);
-  }
-  .q-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .q-submit-btn {
-    width: 100%; padding: 11px; border-radius: var(--radius);
-    background: var(--accent); color: #fff; border: none;
-    font-size: 14px; font-weight: 600; cursor: pointer;
-    margin-top: 4px; transition: opacity .15s;
-  }
-  .q-submit-btn:hover { opacity: .88; }
-  .q-badge-ok {
-    display: none; margin-top: 10px; padding: 10px 14px;
-    background: var(--success-bg); border: 1px solid var(--success);
-    border-radius: var(--radius); font-size: 13px; color: var(--success);
-    text-align: center;
-  }
-  .q-badge-ok.show { display: block; }
-
-  /* ── SYNTHÈSE ── */
-  .synth-card {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 16px; margin-bottom: 12px;
-    box-shadow: var(--shadow);
-  }
-  .synth-title {
-    font-size: 13px; font-weight: 600; color: var(--text2);
-    text-transform: uppercase; letter-spacing: .5px;
-    margin-bottom: 10px; font-size: 11px;
-  }
-  .synth-row {
-    display: flex; justify-content: space-between; align-items: baseline;
-    padding: 5px 0; border-bottom: 1px solid var(--border);
-    font-size: 13px;
-  }
-  .synth-row:last-child { border-bottom: none; }
-  .synth-key { color: var(--text2); }
-  .synth-val { color: var(--text); font-weight: 500; text-align: right; max-width: 60%; }
-  .synth-flags { margin-top: 6px; }
-  .synth-flag {
-    display: flex; align-items: flex-start; gap: 8px;
-    padding: 7px 10px; border-radius: 7px; margin-bottom: 5px;
-    font-size: 12px; line-height: 1.45;
-  }
-  .synth-flag.danger { background: var(--danger-bg); color: var(--danger); }
-  .synth-flag.warn { background: var(--warn-bg); color: var(--warn); }
-  .synth-flag.ok { background: var(--success-bg); color: var(--success); }
-  .synth-flag.info { background: var(--accent-bg); color: var(--accent); }
-  .decision-area {
-    width: 100%; padding: 9px 11px; font-size: 13px;
-    border: 1px solid var(--border2); border-radius: 7px;
-    background: var(--surface2); color: var(--text);
-    resize: vertical; min-height: 80px; font-family: inherit; outline: none;
-    transition: border .15s;
-  }
-  .decision-area:focus { border-color: var(--accent); background: var(--surface); }
-  .consigne-box {
-    background: var(--accent-bg); border: 1px solid var(--accent);
-    border-radius: 8px; padding: 11px 13px; font-size: 12px;
-    color: var(--text2); line-height: 1.7; margin-top: 8px;
-  }
-  .consigne-box b { color: var(--text); }
-  .print-btn {
-    width: 100%; padding: 10px; border-radius: var(--radius);
-    background: var(--surface2); color: var(--text2);
-    border: 1px solid var(--border2); font-size: 13px; font-weight: 500;
-    cursor: pointer; margin-top: 4px; transition: all .15s;
-  }
-  .print-btn:hover { background: var(--accent-bg); color: var(--accent); border-color: var(--accent); }
-
-  /* empty state synthèse */
-  .synth-empty {
-    text-align: center; padding: 30px 20px;
-    color: var(--text3); font-size: 13px;
-  }
-  .synth-empty span { font-size: 32px; display: block; margin-bottom: 8px; }
-
-  @media print {
-    .header, .tabs, .progress-wrap, .new-btn, .print-btn, .info-btn { display: none !important; }
-    body { background: #fff; }
-    .main { padding: 0; max-width: 100%; }
-  }
+  .footer { margin-top: 40px; font-size: 11px; color: var(--text3); text-align: center; }
 </style>
 </head>
 <body>
 
-<div class="header">
-  <div class="header-top">
-    <div class="logo">App<span>CPA</span></div>
-    <span class="asa-badge" id="asaBadge">ASA ?</span>
-  </div>
-  <div class="tabs">
-    <div class="tab active" onclick="switchTab('questionnaire')">📋 Questionnaire</div>
-    <div class="tab" onclick="switchTab('consultation')">🩺 Consultation</div>
-    <div class="tab" onclick="switchTab('synthese')">📊 Synthèse</div>
-  </div>
+<div class="logo">App<span>CPA</span></div>
+<div class="subtitle">Application de documentation chirurgicale — Choisissez votre profil</div>
+
+<div class="question">Qui êtes-vous ?</div>
+
+<div class="cards">
+
+  <a class="card medecin" href="medecin.html">
+    <div class="card-icon">🩺</div>
+    <div class="card-body">
+      <div class="card-title">Médecin / Anesthésiste</div>
+      <div class="card-desc">Consultation CPA complète, questionnaire patient, synthèse, protocoles (antiagrégants, antibiotiques, arrêts médicamenteux, CCAM)</div>
+    </div>
+    <div class="card-arrow">›</div>
+  </a>
+
+  <a class="card soignant" href="soignant.html">
+    <div class="card-icon">🏥</div>
+    <div class="card-body">
+      <div class="card-title">Soignant / IDE / AS</div>
+      <div class="card-desc">Checklist de préparation du patient (J-1 et J0), consignes de jeûne, prémédication, documents à préparer</div>
+    </div>
+    <div class="card-arrow">›</div>
+  </a>
+
+  <a class="card secretaire" href="secretaire.html">
+    <div class="card-icon">📁</div>
+    <div class="card-body">
+      <div class="card-title">Secrétaire médicale</div>
+      <div class="card-desc">Dossier administratif patient, vérification des documents, ordonnances pré-op, gestion des RDV</div>
+    </div>
+    <div class="card-arrow">›</div>
+  </a>
+
 </div>
 
-<!-- Progress bar (consultation only) -->
-<div class="progress-wrap" id="progressWrap" style="display:none">
-  <div class="progress-row">
-    <div class="prog-track"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
-    <span class="prog-label" id="progLabel">0 %</span>
-    <button class="new-btn" onclick="newConsult()">↺ Nouveau</button>
-  </div>
-</div>
+<div class="footer">AppCPA · Consultation Pré-Anesthésique · v2.0</div>
 
-<div class="main">
-
-  <!-- ══════════════════════════════════════════
-       VUE 1 — QUESTIONNAIRE PATIENT
-  ══════════════════════════════════════════ -->
-  <div class="view active" id="view-questionnaire">
-
-    <div class="q-card">
-      <div class="q-card-title">👤 Identité</div>
-      <div class="q-grid2">
-        <div class="q-row">
-          <div class="q-label">Nom</div>
-          <input class="q-input" id="q-nom" type="text" placeholder="Dupont">
-        </div>
-        <div class="q-row">
-          <div class="q-label">Prénom</div>
-          <input class="q-input" id="q-prenom" type="text" placeholder="Marie">
-        </div>
-      </div>
-      <div class="q-grid2">
-        <div class="q-row">
-          <div class="q-label">Date de naissance</div>
-          <input class="q-input" id="q-ddn" type="date">
-        </div>
-        <div class="q-row">
-          <div class="q-label">Poids (kg) / Taille (cm)</div>
-          <div style="display:flex;gap:6px">
-            <input class="q-input" id="q-poids" type="number" placeholder="70" style="width:50%">
-            <input class="q-input" id="q-taille" type="number" placeholder="170" style="width:50%">
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="q-card">
-      <div class="q-card-title">🏥 Intervention</div>
-      <div class="q-row">
-        <div class="q-label">Intervention prévue</div>
-        <input class="q-input" id="q-intervention" type="text" placeholder="ex : cholécystectomie laparoscopique">
-      </div>
-      <div class="q-grid2">
-        <div class="q-row">
-          <div class="q-label">Date prévue</div>
-          <input class="q-input" id="q-date-op" type="date">
-        </div>
-        <div class="q-row">
-          <div class="q-label">Chirurgien</div>
-          <input class="q-input" id="q-chirurgien" type="text" placeholder="Dr Martin">
-        </div>
-      </div>
-    </div>
-
-    <div class="q-card">
-      <div class="q-card-title">🫀 Antécédents médicaux</div>
-      <div class="q-label" style="margin-bottom:8px">Cochez ce qui vous concerne :</div>
-      <div class="q-radio-group" id="qAtcd">
-        <label class="q-radio"><input type="checkbox" value="hta"> HTA</label>
-        <label class="q-radio"><input type="checkbox" value="coronaire"> Coronarien</label>
-        <label class="q-radio"><input type="checkbox" value="ic"> Insuffisance cardiaque</label>
-        <label class="q-radio"><input type="checkbox" value="fa"> Fibrillation atriale</label>
-        <label class="q-radio"><input type="checkbox" value="bpco"> BPCO / Emphysème</label>
-        <label class="q-radio"><input type="checkbox" value="asthme"> Asthme</label>
-        <label class="q-radio"><input type="checkbox" value="saos"> Apnée du sommeil</label>
-        <label class="q-radio"><input type="checkbox" value="diabete"> Diabète</label>
-        <label class="q-radio"><input type="checkbox" value="rgo"> RGO / Pyrosis</label>
-        <label class="q-radio"><input type="checkbox" value="obesite"> Obésité (IMC > 35)</label>
-        <label class="q-radio"><input type="checkbox" value="irc"> Insuffisance rénale</label>
-        <label class="q-radio"><input type="checkbox" value="hepatique"> Maladie hépatique</label>
-      </div>
-      <div class="q-row" style="margin-top:10px">
-        <div class="q-label">Autre(s) antécédent(s)</div>
-        <textarea class="q-textarea" id="q-atcd-autre" placeholder="..."></textarea>
-      </div>
-    </div>
-
-    <div class="q-card">
-      <div class="q-card-title">💊 Traitements & Allergies</div>
-      <div class="q-row">
-        <div class="q-label">Médicaments habituels</div>
-        <textarea class="q-textarea" id="q-traitements" placeholder="ex : metformine 1000 mg, ramipril 5 mg..."></textarea>
-      </div>
-      <div class="q-row">
-        <div class="q-label">Allergies connues (médicaments, latex, iode…)</div>
-        <textarea class="q-textarea" id="q-allergies" placeholder="ex : amoxicilline → urticaire"></textarea>
-      </div>
-    </div>
-
-    <div class="q-card">
-      <div class="q-card-title">😷 Anesthésies précédentes</div>
-      <div class="q-row">
-        <div class="q-label">Avez-vous déjà eu une anesthésie ?</div>
-        <div class="q-radio-group">
-          <label class="q-radio"><input type="radio" name="atcdAnes" value="non"> Non</label>
-          <label class="q-radio"><input type="radio" name="atcdAnes" value="oui-ok"> Oui, sans problème</label>
-          <label class="q-radio"><input type="radio" name="atcdAnes" value="oui-pb"> Oui, avec complications</label>
-        </div>
-      </div>
-      <div class="q-row">
-        <div class="q-label">Si complications, précisez</div>
-        <textarea class="q-textarea" id="q-compl-anes" placeholder="ex : réveil difficile, nausées sévères, intubation difficile signalée..."></textarea>
-      </div>
-      <div class="q-row">
-        <div class="q-label">Antécédents familiaux anesthésiques (hyperthermie maligne…)</div>
-        <div class="q-radio-group">
-          <label class="q-radio"><input type="radio" name="famAnes" value="non"> Non</label>
-          <label class="q-radio"><input type="radio" name="famAnes" value="oui"> Oui</label>
-          <label class="q-radio"><input type="radio" name="famAnes" value="nsp"> Ne sait pas</label>
-        </div>
-      </div>
-    </div>
-
-    <div class="q-card">
-      <div class="q-card-title">🚬 Mode de vie</div>
-      <div class="q-row">
-        <div class="q-label">Tabac</div>
-        <div class="q-radio-group">
-          <label class="q-radio"><input type="radio" name="tabac" value="non"> Non-fumeur</label>
-          <label class="q-radio"><input type="radio" name="tabac" value="ex"> Ancien fumeur</label>
-          <label class="q-radio"><input type="radio" name="tabac" value="oui"> Fumeur actif</label>
-        </div>
-      </div>
-      <div class="q-row">
-        <div class="q-label">Consommation d'alcool</div>
-        <div class="q-radio-group">
-          <label class="q-radio"><input type="radio" name="alcool" value="non"> Nulle</label>
-          <label class="q-radio"><input type="radio" name="alcool" value="mod"> Modérée</label>
-          <label class="q-radio"><input type="radio" name="alcool" value="imp"> Importante</label>
-        </div>
-      </div>
-    </div>
-
-    <div class="q-card">
-      <div class="q-card-title">💬 Votre message</div>
-      <div class="q-row">
-        <div class="q-label">Questions ou remarques pour le médecin</div>
-        <textarea class="q-textarea" id="q-questions" placeholder="Posez vos questions ici..." style="min-height:70px"></textarea>
-      </div>
-    </div>
-
-    <button class="q-submit-btn" onclick="submitQuestionnaire()">Valider et aller à la consultation →</button>
-    <div class="q-badge-ok" id="qBadgeOk">✓ Questionnaire enregistré — données transmises à la consultation</div>
-
-  </div><!-- /view-questionnaire -->
-
-
-  <!-- ══════════════════════════════════════════
-       VUE 2 — CONSULTATION CPA
-  ══════════════════════════════════════════ -->
-  <div class="view" id="view-consultation">
-
-    <!-- Alertes dynamiques -->
-    <div class="dyn-alert" id="alertSAOS">
-      <span>⚠</span>
-      <div><b>SAOS détecté</b> — Évaluer le risque d'intubation difficile renforcé. Discuter ISR si estomac plein associé. Prévoir PPC en péri-opératoire.</div>
-    </div>
-    <div class="dyn-alert" id="alertRGO">
-      <span>⚠</span>
-      <div><b>RGO / Estomac plein</b> — Envisager une induction en séquence rapide (ISR). Prémédication anti-acide. Contre-indication relative au masque laryngé.</div>
-    </div>
-    <div class="dyn-alert" id="alertAllergie">
-      <span>⚠</span>
-      <div><b>Allergie médicamenteuse signalée</b> — Vérifier l'absence de curare/antibiotique contre-indiqué dans le protocole prévu.</div>
-    </div>
-
-    <div id="cpa-sections"></div>
-    <div class="summary" id="cpa-summary">
-      <div class="sum-title">Points non abordés</div>
-      <div id="sumMiss"></div>
-    </div>
-  </div><!-- /view-consultation -->
-
-
-  <!-- ══════════════════════════════════════════
-       VUE 3 — SYNTHÈSE
-  ══════════════════════════════════════════ -->
-  <div class="view" id="view-synthese">
-    <div id="synthContent"></div>
-  </div>
-
-</div><!-- /main -->
-
-<script>
-// ═══════════════════════════════════════════════
-// DONNÉES CHECKLIST avec panneaux didactiques
-// ═══════════════════════════════════════════════
-const cpaData = [
-  { id:'s1', icon:'👤', name:'Identité & motif', items:[
-    { id:'a1', t:'Nom, prénom, date de naissance',
-      info:'<strong>Vérification obligatoire</strong> — double contrôle identité selon procédure HAS. Correspond au bracelet patient et à la fiche opératoire.' },
-    { id:'a2', t:'Intervention prévue + date confirmée',
-      info:'<strong>Concordance chirurgie/anesthésie</strong> — s\'assurer que le type d\'anesthésie envisagé est compatible avec l\'acte (ex : ALR impossible pour certaines positions chirurgicales).' },
-    { id:'a3', t:'Chirurgien et côté / site opératoire',
-      info:'<strong>Latéralité</strong> — élément de la check-list HAS "bloc opératoire". Un côté non confirmé peut être source d\'erreur grave. Tracer dans le dossier.' },
-  ]},
-  { id:'s2', icon:'🫀', name:'Antécédents médicaux', items:[
-    { id:'b1', t:'Cardio-vasculaire (HTA, coronaire, FA, IC)',
-      info:'<strong>Risque cardio-péri-opératoire</strong> — utiliser les critères de Lee (RCRI) pour stratifier. HTA non contrôlée (>180/110) : reporter si électif. IC non compensée : avis cardio.',
-      pearl:'RCRI ≥ 3 → envisager avis cardiologique pré-op' },
-    { id:'b2', t:'Respiratoire (BPCO, asthme, SAOS)', w:'SAOS',
-      info:'<strong>SAOS</strong> — score STOP-BANG ≥ 3 : risque élevé. Prévoir analgésie multimodale, réduire opioïdes. <strong>Asthme</strong> : contrôle récent ? Bronchodilatateurs à prendre le matin J0.',
-      pearl:'BPCO sévère (VEMS < 50%) : préférer ALR si possible' },
-    { id:'b3', t:'Diabète — type + traitement', c:'conclure sur gestion J0',
-      info:'<strong>Objectif glycémique péri-op</strong> : 6-10 mmol/L. Metformine à arrêter si produit de contraste ou risque d\'insuffisance rénale. Insuline basale maintenue 80%.',
-      pearl:'HbA1c > 9% : augmentation des complications infectieuses' },
-    { id:'b4', t:'RGO / pyrosis / estomac plein', w:'ISR si +',
-      info:'<strong>Risque d\'inhalation</strong> — ISR si : RGO symptomatique + obésité + grossesse + urgence. Jeûne insuffisant → toujours traiter comme estomac plein.',
-      pearl:'Prémédication : inhibiteur pompe H+ ± métoclopramide' },
-    { id:'b5', t:'Neurologique / psychiatrique',
-      info:'<strong>Épilepsie</strong> : maintenir antiépileptiques, éviter enflurane. <strong>Parkinson</strong> : délai strict des traitements, halopéridol contre-indiqué. <strong>Psychiatrique</strong> : interactions IMAO/ISRS.' },
-    { id:'b6', t:'Tabac, alcool, substances',
-      info:'<strong>Tabac</strong> — sevrage ≥ 8 semaines réduit complications respiratoires. <strong>Alcool chronique</strong> — tolérance aux hypnotiques, sevrage péri-op possible, vit B1. <strong>Cannabis</strong> — tolérance opioïdes.' },
-    { id:'b7', t:'ATCD anesthésiques — complications ?',
-      info:'Rechercher : intubation difficile antérieure (fiche SFAR), allergie per-op, hyperthermie maligne familiale, réveil difficile, NVPO sévères. <strong>Tout antécédent d\'ID doit figurer dans le dossier.</strong>',
-      pearl:'Hyperthermie maligne → contre-indication halogénés et succinylcholine' },
-  ]},
-  { id:'s3', icon:'💊', name:'Traitements & Allergies', items:[
-    { id:'c1', t:'Liste complète des médicaments',
-      info:'Inclure automédication, phytothérapie, contraception. <strong>Millepertuis</strong> → interactions majeures. Vérifier l\'heure de la dernière prise.' },
-    { id:'c2', t:'Allergies médicamenteuses', w:'OBLIGATOIRE',
-      info:'<strong>Test obligatoire à chaque consultation</strong> — distinguer vraie allergie (IgE-médiée, anaphylaxie) d\'une intolérance. Principaux agents per-op : curares, antibiotiques, latex, PVP-iode, AINS.',
-      pearl:'Allergie pénicilline : cross-réactivité céphalosporines < 2% — à préciser' },
-    { id:'c3', t:'Allergie latex / iode / autre',
-      info:'<strong>Latex</strong> — protocole latex-safe obligatoire (gants, sonde, etc.). <strong>Iode</strong> — pas de contre-indication formelle aux produits de contraste iodés mais prémédication possible.' },
-    { id:'c4', t:'Anticoagulants / antiagrégants', c:'arrêt selon protocole',
-      info:'<strong>AVK</strong> → INR cible J0. <strong>Aspirine</strong> → à maintenir si risque coronaire élevé. <strong>NACO</strong> → arrêt 24-48h selon fonction rénale et molécule. Toujours vérifier le protocole institutionnel.',
-      pearl:'Double antiagrégation récente (< 1 an) : avis cardiologique impératif' },
-    { id:'c5', t:'Metformine', c:'arrêt 48h si produit de contraste',
-      info:'Risque d\'acidose lactique en cas d\'insuffisance rénale aiguë péri-op. Arrêt systématique si produit de contraste ou chirurgie lourde à risque hémorragique.' },
-    { id:'c6', t:'IEC / ARA2 / diurétiques', c:'arrêt J0 matin selon protocole',
-      info:'<strong>IEC/ARA2</strong> — risque d\'hypotension réfractaire à l\'induction. Généralement arrêtés le matin J0 sauf HTA non contrôlée. <strong>Diurétiques</strong> — hypokaliémie à rechercher.' },
-    { id:'c7', t:'Décision explicite J0 : ce qu\'on prend / arrête',
-      info:'Rédiger la liste précise : quel médicament, pris ou arrêté, à quelle heure. Cette liste doit figurer dans la lettre de CPA et être transmise au IADE.' },
-  ]},
-  { id:'s4', icon:'🔦', name:'Examen des VAS & clinique', items:[
-    { id:'d1', t:'Poids / taille / IMC',
-      info:'<strong>IMC ≥ 35</strong> → risque anesthésique augmenté (VAS difficile, SAOS, RGO, position). Calcul automatique dans la synthèse. IMC ≥ 40 : préoxygénation renforcée obligatoire.' },
-    { id:'d2', t:'Ouverture buccale + Mallampati', w:'tracer dans dossier',
-      info:'<strong>Mallampati</strong> — classe I/II : bonne visibilité. III : prévoir matériel. IV : intubation difficile probable. Associer distance thyro-mentonnière et mobilité cervicale.',
-      pearl:'Mallampati III-IV + ronflement → rechercher SAOS, prévoir vidéolaryngoscopie' },
-    { id:'d3', t:'Distance thyro-mentonnière',
-      info:'<strong>DTM < 6 cm</strong> → facteur prédictif d\'intubation difficile. Mesure en extension maximale. À coupler avec score de Cormack-Lehane prévu.' },
-    { id:'d4', t:'Mobilité cervicale',
-      info:'Raideur cervicale (arthrose, polyarthrite, traumatisme) → intubation difficile. Prévoir position optimale, coussin en rampe. <strong>Polyarthrite rhumatoïde</strong> : instabilité atloïdo-axoïdienne → clichés C1-C2.' },
-    { id:'d5', t:'Prothèses dentaires (haut / bas) ou dents fragiles',
-      info:'Retirer toutes les prothèses amovibles avant AG. Dents déchaussées ou couronnées fragilisées → risque de luxation à l\'intubation. Informer le patient et tracer.' },
-    { id:'d6', t:'Auscultation cardio-pulmonaire',
-      info:'Rechercher : souffle cardiaque non connu, bronchospasme, crépitants (ICA). Tout nouveau souffle ou signe d\'IC décompensée → avis cardiologique avant anesthésie élective.' },
-    { id:'d7', t:'Tension artérielle (noter valeurs)',
-      info:'<strong>HTA non contrôlée ≥ 180/110</strong> → discuter report si électif. Valeurs de référence pré-op indispensables pour interpréter les variations per-opératoires.' },
-  ]},
-  { id:'s5', icon:'🧪', name:'Bilan paraclinique', items:[
-    { id:'e1', t:'NFS / plaquettes',
-      info:'Anémie pré-op (Hb < 10 g/dL) → majore la morbi-mortalité. Corriger si possible (fer IV, EPO). <strong>Plaquettes < 80 000</strong> → contre-indication relative ALR périmédullaire.',
-      pearl:'Objectif : Hb ≥ 8 g/dL (≥ 10 si cardiopathie ischémique)' },
-    { id:'e2', t:'Iono / créatinine / clairance',
-      info:'<strong>IRC</strong> → adapter posologie médicaments, éviter AINS, surveillance K+. DFG < 30 : prévenir néphrologue. Hypokaliémie → risque rythmique, corriger avant chirurgie élective.' },
-    { id:'e3', t:'Glycémie récente ou HbA1c < 3 mois', c:'si diabète',
-      info:'HbA1c reflète l\'équilibre sur 3 mois. > 9% → complications infectieuses et de cicatrisation augmentées. Glycémie capillaire J0 matin à noter dans le dossier.' },
-    { id:'e4', t:'TP / TCA si anticoagulant',
-      info:'Indispensable avant ALR périmédullaire. <strong>INR > 1,5</strong> → contre-indication rachianesthésie/péridurale. Pour AVK : protocole de relais à vérifier.' },
-    { id:'e5', t:'ECG si > 45 ans ou ATCD cardio',
-      info:'ECG de repos : référence pour comparaison per-op. Rechercher : bloc de branche, QT long (précautions avec médicaments), BBG récent (avis cardio).',
-      pearl:'QT long (> 480 ms) → éviter dropéridol, certains antibiotiques' },
-    { id:'e6', t:'Bilan complet ou manque à préciser',
-      info:'Vérifier cohérence du bilan avec le risque chirurgical (faible/modéré/élevé) et les comorbidités. Un bilan incomplet peut retarder la chirurgie ou exposer à un risque méconnu.' },
-  ]},
-  { id:'s6', icon:'📋', name:'Information & consignes', items:[
-    { id:'f1', t:'Type d\'anesthésie expliqué (AG / ALR / séda)',
-      info:'<strong>Information loyale et claire</strong> (obligation légale L.1111-2 CSP). Expliquer la technique, les risques courants et rares, les alternatives. Recueillir le consentement éclairé.',
-      pearl:'ALR : décrire les risques de paresthésie, hématome, échec partiel' },
-    { id:'f2', t:'Jeûne : solides 6h, liquides clairs 2h', w:'heure limite précise',
-      info:'<strong>Solides</strong> : 6h. <strong>Lait maternel</strong> : 4h. <strong>Liquides clairs</strong> (eau, thé léger) : 2h. Préciser l\'heure limite exacte selon l\'heure d\'intervention prévue. <strong>Chewing-gum = liquide.</strong>',
-      pearl:'Anxiolytiques ou médicaments habituels : petite gorgée d\'eau autorisée' },
-    { id:'f3', t:'Heure d\'arrivée à la clinique',
-      info:'Préciser l\'heure d\'arrivée (généralement H-2 pour préparation). Rappeler les documents à apporter : ordonnances, résultats biologiques, carte de groupe sanguin.' },
-    { id:'f4', t:'Médicaments à prendre J0 matin (gorgée d\'eau)',
-      info:'Remettre la liste écrite. Médicaments à prendre : antihypertenseurs (sauf IEC/ARA2 selon décision), antiépileptiques, antiparkinsoniens, corticoïdes. Ne pas décider verbalement.' },
-    { id:'f5', t:'Accompagnant obligatoire au retour',
-      info:'<strong>Obligatoire en ambulatoire</strong> — le patient ne peut pas rentrer seul après sédation/AG. Documenter le nom de l\'accompagnant. En l\'absence d\'accompagnant : hospitalisation à prévoir.' },
-    { id:'f6', t:'24h post-op : pas de voiture, pas de décisions',
-      info:'Informer sur les effets résiduels : somnolence, altération du jugement. Ne pas signer de documents juridiques, ni conduire pendant 24h. Recommandations HAS ambulatoire.' },
-    { id:'f7', t:'Questions du patient ?',
-      info:'Laisser le temps aux questions — améliore l\'observance et réduit l\'anxiété. Les angoisses non verbalisées augmentent la consommation de morphiniques et les NVPO.' },
-  ]},
-];
-
-// ═══════════════════════════════════════════════
-// STATE
-// ═══════════════════════════════════════════════
-let cpaState = {};
-let openSec = { s1: true };
-let qData = {};
-let infoOpen = {};
-
-function allItems() { return cpaData.flatMap(s => s.items); }
-function countChecked() { return allItems().filter(i => cpaState[i.id]).length; }
-function countTotal() { return allItems().length; }
-
-// ═══════════════════════════════════════════════
-// ASA SCORE (simplifié didactique)
-// ═══════════════════════════════════════════════
-function computeASA() {
-  const atcd = qData.atcd || [];
-  const asa4crit = atcd.includes('ic') || atcd.includes('coronaire');
-  const asa3crit = atcd.includes('bpco') || atcd.includes('irc') || atcd.includes('obesite') || atcd.includes('diabete') || atcd.includes('saos');
-  const asa2crit = atcd.includes('hta') || atcd.includes('asthme') || atcd.includes('rgo') || atcd.includes('fa');
-  if (asa4crit) return 4;
-  if (asa3crit) return 3;
-  if (asa2crit) return 2;
-  if (atcd.length === 0) return 1;
-  return 2;
-}
-
-function updateASA() {
-  const badge = document.getElementById('asaBadge');
-  const asa = computeASA();
-  badge.className = 'asa-badge asa' + asa;
-  const labels = ['', 'I — Patient sain', 'II — Comorbidité légère', 'III — Comorbidité sévère', 'IV — Menace vitale'];
-  badge.textContent = 'ASA ' + labels[asa];
-}
-
-// ═══════════════════════════════════════════════
-// ALERTES DYNAMIQUES
-// ═══════════════════════════════════════════════
-function updateAlerts() {
-  const atcd = qData.atcd || [];
-  document.getElementById('alertSAOS').classList.toggle('show', atcd.includes('saos'));
-  document.getElementById('alertRGO').classList.toggle('show', atcd.includes('rgo'));
-  document.getElementById('alertAllergie').classList.toggle('show', !!(qData.allergies && qData.allergies.trim().length > 2));
-}
-
-// ═══════════════════════════════════════════════
-// PROGRESS
-// ═══════════════════════════════════════════════
-function updateProgress() {
-  const p = Math.round(countChecked() / countTotal() * 100);
-  document.getElementById('progFill').style.width = p + '%';
-  document.getElementById('progLabel').textContent = p + '%';
-  updateSummary();
-}
-
-function updateSummary() {
-  const missed = allItems().filter(i => !cpaState[i.id]);
-  const el = document.getElementById('cpa-summary');
-  const miss = document.getElementById('sumMiss');
-  if (countChecked() === countTotal()) {
-    el.classList.add('show');
-    miss.innerHTML = '<span class="sum-ok">✓ Tous les points ont été abordés.</span>';
-  } else if (countChecked() > countTotal() * 0.5) {
-    el.classList.add('show');
-    miss.innerHTML = missed.map(i => {
-      const s = cpaData.find(s => s.items.find(x => x.id === i.id));
-      return `<div>• <b>${s.name}</b> — ${i.t}</div>`;
-    }).join('');
-  } else {
-    el.classList.remove('show');
-  }
-}
-
-// ═══════════════════════════════════════════════
-// TOGGLE ITEM / SECTION / INFO
-// ═══════════════════════════════════════════════
-function toggleItem(id) { cpaState[id] = !cpaState[id]; renderConsult(); }
-function toggleSec(sid) { openSec[sid] = !openSec[sid]; renderConsult(); }
-function toggleInfo(id, e) {
-  e.stopPropagation();
-  infoOpen[id] = !infoOpen[id];
-  const el = document.getElementById('info-' + id);
-  if (el) el.classList.toggle('show', !!infoOpen[id]);
-  const btn = document.getElementById('ibtn-' + id);
-  if (btn) btn.style.background = infoOpen[id] ? 'var(--accent-bg)' : '';
-}
-
-// ═══════════════════════════════════════════════
-// RENDER CONSULTATION
-// ═══════════════════════════════════════════════
-function renderConsult() {
-  const cont = document.getElementById('cpa-sections');
-  cont.innerHTML = '';
-  cpaData.forEach(s => {
-    const items = s.items;
-    const ticked = items.filter(i => cpaState[i.id]).length;
-    const allDone = ticked === items.length;
-    const isOpen = openSec[s.id];
-    const sec = document.createElement('div');
-    sec.className = 'section' + (allDone ? ' sec-done' : '');
-    sec.innerHTML = `
-      <div class="sec-head" onclick="toggleSec('${s.id}')">
-        <span class="sec-icon">${s.icon}</span>
-        <span class="sec-name">${s.name}</span>
-        <span class="sec-count">${ticked}/${items.length}</span>
-        <span class="sec-arr${isOpen ? ' open' : ''}">▶</span>
-      </div>
-      <div class="sec-body${isOpen ? ' open' : ''}">
-        ${items.map(it => `
-          <div class="item" onclick="toggleItem('${it.id}')">
-            <input type="checkbox" ${cpaState[it.id] ? 'checked' : ''} onclick="event.stopPropagation();toggleItem('${it.id}')">
-            <div class="item-main">
-              <span class="item-text${cpaState[it.id] ? ' done' : ''}">${it.t}</span>
-              ${(it.w || it.c) ? `<div class="tags">
-                ${it.w ? `<span class="tag-warn">⚠ ${it.w}</span>` : ''}
-                ${it.c ? `<span class="tag-crit">${it.c}</span>` : ''}
-              </div>` : ''}
-            </div>
-            ${it.info ? `<button class="info-btn" id="ibtn-${it.id}" onclick="toggleInfo('${it.id}', event)" title="Aide clinique">?</button>` : ''}
-          </div>
-          ${it.info ? `<div class="info-panel${infoOpen[it.id] ? ' show' : ''}" id="info-${it.id}">
-            ${it.info}
-            ${it.pearl ? `<div class="pearl">💡 ${it.pearl}</div>` : ''}
-          </div>` : ''}
-        `).join('')}
-      </div>
-    `;
-    cont.appendChild(sec);
-  });
-  updateProgress();
-  updateAlerts();
-  updateASA();
-}
-
-// ═══════════════════════════════════════════════
-// NOUVEAU PATIENT
-// ═══════════════════════════════════════════════
-function newConsult() {
-  if (countChecked() === 0 || confirm('Réinitialiser pour un nouveau patient ?')) {
-    cpaState = {}; openSec = { s1: true }; infoOpen = {}; qData = {};
-    document.getElementById('cpa-summary').classList.remove('show');
-    renderConsult();
-  }
-}
-
-// ═══════════════════════════════════════════════
-// QUESTIONNAIRE → VALIDATION
-// ═══════════════════════════════════════════════
-function submitQuestionnaire() {
-  qData.nom = document.getElementById('q-nom').value.trim();
-  qData.prenom = document.getElementById('q-prenom').value.trim();
-  qData.ddn = document.getElementById('q-ddn').value;
-  qData.poids = document.getElementById('q-poids').value;
-  qData.taille = document.getElementById('q-taille').value;
-  qData.intervention = document.getElementById('q-intervention').value.trim();
-  qData.dateOp = document.getElementById('q-date-op').value;
-  qData.chirurgien = document.getElementById('q-chirurgien').value.trim();
-  qData.traitements = document.getElementById('q-traitements').value.trim();
-  qData.allergies = document.getElementById('q-allergies').value.trim();
-  qData.questions = document.getElementById('q-questions').value.trim();
-  qData.atcd = [...document.querySelectorAll('#qAtcd input:checked')].map(i => i.value);
-  const atcdRadio = document.querySelector('input[name=atcdAnes]:checked');
-  qData.atcdAnes = atcdRadio ? atcdRadio.value : null;
-  const tabacRadio = document.querySelector('input[name=tabac]:checked');
-  qData.tabac = tabacRadio ? tabacRadio.value : null;
-  document.getElementById('qBadgeOk').classList.add('show');
-  updateASA();
-  updateAlerts();
-  renderConsult();
-  setTimeout(() => switchTab('consultation'), 800);
-}
-
-// ═══════════════════════════════════════════════
-// IMC
-// ═══════════════════════════════════════════════
-function calcIMC() {
-  const p = parseFloat(qData.poids), t = parseFloat(qData.taille);
-  if (!p || !t) return '—';
-  return (p / ((t / 100) ** 2)).toFixed(1);
-}
-
-function calcAge() {
-  if (!qData.ddn) return '—';
-  const d = new Date(qData.ddn), now = new Date();
-  let age = now.getFullYear() - d.getFullYear();
-  if (now.getMonth() < d.getMonth() || (now.getMonth() === d.getMonth() && now.getDate() < d.getDate())) age--;
-  return age + ' ans';
-}
-
-// ═══════════════════════════════════════════════
-// SYNTHÈSE
-// ═══════════════════════════════════════════════
-function renderSynthese() {
-  const el = document.getElementById('synthContent');
-  const pct = Math.round(countChecked() / countTotal() * 100);
-  const asa = computeASA();
-  const asaLabels = ['', 'ASA I — Patient sain', 'ASA II — Comorbidité légère', 'ASA III — Comorbidité sévère', 'ASA IV — Menace vitale constante'];
-  const imc = calcIMC();
-
-  // Flags automatiques
-  const flags = [];
-  const atcd = qData.atcd || [];
-  if (atcd.includes('saos')) flags.push({ type: 'danger', msg: 'SAOS — Évaluer ISR si RGO associé, prévoir PPC péri-op' });
-  if (atcd.includes('rgo')) flags.push({ type: 'danger', msg: 'RGO — Discuter ISR, contre-indication relative ML' });
-  if (qData.allergies) flags.push({ type: 'warn', msg: 'Allergie signalée : ' + qData.allergies });
-  if (atcd.includes('coronaire')) flags.push({ type: 'warn', msg: 'Coronarien — Optimisation pré-op, RCRI à calculer' });
-  if (parseFloat(imc) >= 35) flags.push({ type: 'warn', msg: 'Obésité sévère (IMC ' + imc + ') — préoxygénation renforcée, position adaptée' });
-  if (qData.tabac === 'oui') flags.push({ type: 'info', msg: 'Fumeur actif — informer du bénéfice d\'un sevrage pré-op' });
-  if (pct === 100) flags.push({ type: 'ok', msg: 'Checklist complète ✓' });
-  else flags.push({ type: 'warn', msg: `Checklist à ${pct}% — ${countTotal() - countChecked()} points non abordés` });
-
-  const noData = !qData.nom && countChecked() === 0;
-  if (noData) {
-    el.innerHTML = `<div class="synth-empty"><span>📊</span>Remplissez le questionnaire et la consultation<br>pour générer la synthèse.</div>`;
-    return;
-  }
-
-  const consignesItems = [];
-  if (cpaState['f2']) consignesItems.push('<b>Jeûne :</b> solides 6h, liquides clairs 2h avant l\'heure prévue');
-  if (cpaState['f4']) consignesItems.push('<b>Médicaments J0 :</b> ' + (qData.traitements || 'à détailler'));
-  if (cpaState['f5']) consignesItems.push('<b>Accompagnant obligatoire</b> au retour du bloc');
-  if (cpaState['f6']) consignesItems.push('<b>24h post-op :</b> pas de voiture, pas de décisions importantes');
-  if (cpaState['f3']) consignesItems.push('<b>Arrivée :</b> 2h avant l\'heure d\'intervention prévue');
-
-  el.innerHTML = `
-    <div class="synth-card">
-      <div class="synth-title">Patient</div>
-      <div class="synth-row"><span class="synth-key">Identité</span><span class="synth-val">${qData.prenom || '—'} ${qData.nom || ''}</span></div>
-      <div class="synth-row"><span class="synth-key">Âge</span><span class="synth-val">${calcAge()}</span></div>
-      <div class="synth-row"><span class="synth-key">Poids / Taille</span><span class="synth-val">${qData.poids || '—'} kg / ${qData.taille || '—'} cm — IMC ${imc}</span></div>
-      <div class="synth-row"><span class="synth-key">Intervention</span><span class="synth-val">${qData.intervention || '—'}</span></div>
-      <div class="synth-row"><span class="synth-key">Chirurgien</span><span class="synth-val">${qData.chirurgien || '—'}</span></div>
-      <div class="synth-row"><span class="synth-key">Date prévue</span><span class="synth-val">${qData.dateOp || '—'}</span></div>
-    </div>
-
-    <div class="synth-card">
-      <div class="synth-title">Score ASA (estimé)</div>
-      <div class="synth-row">
-        <span class="synth-key">Score</span>
-        <span class="synth-val" style="color:var(--asa${asa});font-weight:700">${asaLabels[asa]}</span>
-      </div>
-      <div class="synth-row"><span class="synth-key">Antécédents cochés</span><span class="synth-val">${atcd.length ? atcd.join(', ') : 'Aucun'}</span></div>
-      <div class="synth-row"><span class="synth-key">Traitement habituel</span><span class="synth-val">${qData.traitements || '—'}</span></div>
-      <div class="synth-row"><span class="synth-key">Allergie(s)</span><span class="synth-val" style="${qData.allergies ? 'color:var(--danger)' : ''}">${qData.allergies || 'Aucune signalée'}</span></div>
-    </div>
-
-    <div class="synth-card">
-      <div class="synth-title">Points d'attention</div>
-      <div class="synth-flags">
-        ${flags.map(f => `<div class="synth-flag ${f.type}">${f.type === 'danger' ? '⚠' : f.type === 'warn' ? '⚡' : f.type === 'ok' ? '✓' : 'ℹ'} ${f.msg}</div>`).join('')}
-      </div>
-    </div>
-
-    <div class="synth-card">
-      <div class="synth-title">Décision anesthésique</div>
-      <textarea class="decision-area" placeholder="Ex : AG avec intubation orotrachéale — ISR en raison du RGO. Prévoir prémédication anti-acide. Pas de curares histaminolibérateurs..."></textarea>
-    </div>
-
-    ${consignesItems.length ? `
-    <div class="synth-card">
-      <div class="synth-title">Consignes patient (auto-générées)</div>
-      <div class="consigne-box">${consignesItems.map(c => `<div>• ${c}</div>`).join('')}</div>
-    </div>` : ''}
-
-    ${qData.questions ? `
-    <div class="synth-card">
-      <div class="synth-title">Questions du patient</div>
-      <div style="font-size:13px;color:var(--text2);line-height:1.6;font-style:italic">"${qData.questions}"</div>
-    </div>` : ''}
-
-    <button class="print-btn" onclick="window.print()">🖨 Imprimer / Exporter PDF</button>
-  `;
-}
-
-// ═══════════════════════════════════════════════
-// NAVIGATION ONGLETS
-// ═══════════════════════════════════════════════
-function switchTab(name) {
-  document.querySelectorAll('.tab').forEach((t, i) => {
-    const names = ['questionnaire', 'consultation', 'synthese'];
-    t.classList.toggle('active', names[i] === name);
-  });
-  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-  document.getElementById('view-' + name).classList.add('active');
-  document.getElementById('progressWrap').style.display = name === 'consultation' ? 'block' : 'none';
-  if (name === 'synthese') renderSynthese();
-  window.scrollTo(0, 0);
-}
-
-// ═══════════════════════════════════════════════
-// INIT
-// ═══════════════════════════════════════════════
-renderConsult();
-</script>
 </body>
 </html>
