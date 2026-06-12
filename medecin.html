@@ -762,6 +762,45 @@ let cpaState = {};
 let openSec = { s1: true };
 let qData = {};
 let infoOpen = {};
+let decisionText = '';
+
+// ═══════════════════════════════════════════════
+// PERSISTANCE LOCALE
+// ═══════════════════════════════════════════════
+const LS_MED = 'appcpa_med_v1';
+
+function saveLS() {
+  try {
+    const el = document.getElementById('decision-area');
+    if (el) decisionText = el.value;
+    localStorage.setItem(LS_MED, JSON.stringify({ qData, cpaState, decisionText }));
+  } catch(e) {}
+}
+
+function restoreLS() {
+  try {
+    const raw = localStorage.getItem(LS_MED);
+    if (!raw) return;
+    const s = JSON.parse(raw);
+    if (s.cpaState) cpaState = s.cpaState;
+    if (s.decisionText) decisionText = s.decisionText;
+    if (s.qData) {
+      qData = s.qData;
+      const v = (id, val) => { const el = document.getElementById(id); if (el && val) el.value = val; };
+      v('q-nom', qData.nom); v('q-prenom', qData.prenom);
+      v('q-ddn', qData.ddn); v('q-poids', qData.poids); v('q-taille', qData.taille);
+      v('q-intervention', qData.intervention); v('q-date-op', qData.dateOp);
+      v('q-chirurgien', qData.chirurgien); v('q-traitements', qData.traitements);
+      v('q-allergies', qData.allergies); v('q-questions', qData.questions);
+      if (qData.atcd) document.querySelectorAll('#qAtcd input').forEach(cb => {
+        cb.checked = qData.atcd.includes(cb.value);
+      });
+      if (qData.atcdAnes) { const r = document.querySelector(`input[name=atcdAnes][value="${qData.atcdAnes}"]`); if (r) r.checked = true; }
+      if (qData.tabac)    { const r = document.querySelector(`input[name=tabac][value="${qData.tabac}"]`);    if (r) r.checked = true; }
+    }
+    updateASA(); updateAlerts();
+  } catch(e) {}
+}
 
 function allItems() { return cpaData.flatMap(s => s.items); }
 function countChecked() { return allItems().filter(i => cpaState[i.id]).length; }
@@ -831,7 +870,7 @@ function updateSummary() {
 // ═══════════════════════════════════════════════
 // TOGGLE ITEM / SECTION / INFO
 // ═══════════════════════════════════════════════
-function toggleItem(id) { cpaState[id] = !cpaState[id]; renderConsult(); }
+function toggleItem(id) { cpaState[id] = !cpaState[id]; renderConsult(); saveLS(); }
 function toggleSec(sid) { openSec[sid] = !openSec[sid]; renderConsult(); }
 function toggleInfo(id, e) {
   e.stopPropagation();
@@ -894,7 +933,8 @@ function renderConsult() {
 // ═══════════════════════════════════════════════
 function newConsult() {
   if (countChecked() === 0 || confirm('Réinitialiser pour un nouveau patient ?')) {
-    cpaState = {}; openSec = { s1: true }; infoOpen = {}; qData = {};
+    cpaState = {}; openSec = { s1: true }; infoOpen = {}; qData = {}; decisionText = '';
+    localStorage.removeItem(LS_MED);
     document.getElementById('cpa-summary').classList.remove('show');
     renderConsult();
   }
@@ -924,6 +964,7 @@ function submitQuestionnaire() {
   updateASA();
   updateAlerts();
   renderConsult();
+  saveLS();
   setTimeout(() => switchTab('consultation'), 800);
 }
 
@@ -1010,7 +1051,7 @@ function renderSynthese() {
 
     <div class="synth-card">
       <div class="synth-title">Décision anesthésique</div>
-      <textarea class="decision-area" placeholder="Ex : AG avec intubation orotrachéale — ISR en raison du RGO. Prévoir prémédication anti-acide. Pas de curares histaminolibérateurs..."></textarea>
+      <textarea class="decision-area" id="decision-area" oninput="decisionText=this.value;saveLS()" placeholder="Ex : AG avec intubation orotrachéale — ISR en raison du RGO. Prévoir prémédication anti-acide. Pas de curares histaminolibérateurs...">${decisionText.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</textarea>
     </div>
 
     ${consignesItems.length ? `
@@ -1048,6 +1089,7 @@ function switchTab(name) {
 // ═══════════════════════════════════════════════
 // INIT
 // ═══════════════════════════════════════════════
+restoreLS();
 renderConsult();
 </script>
 

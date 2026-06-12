@@ -16,6 +16,11 @@
     --danger: #991b1b; --danger-bg: #fef2f2;
     --radius: 10px; --shadow: 0 1px 3px rgba(0,0,0,.08);
   }
+  @media print {
+    .header, .prog-bar-wrap, button { display: none !important; }
+    body { background: #fff; }
+    .main { padding: 0; max-width: 100%; }
+  }
   @media (prefers-color-scheme: dark) {
     :root {
       --bg: #0f1117; --surface: #1a1d25; --surface2: #22262f;
@@ -156,6 +161,8 @@
     <div id="sumContent"></div>
   </div>
 
+  <button onclick="window.print()" style="margin-top:12px;width:100%;padding:10px;border-radius:10px;background:var(--surface);color:var(--text2);border:1px solid var(--border2);font-size:13px;font-weight:500;cursor:pointer">🖨 Imprimer la checklist</button>
+
 </div>
 
 <script>
@@ -223,6 +230,36 @@ const checklistJ0 = [
 ];
 
 // ═══════════════════════════════════════════
+// PERSISTANCE LOCALE
+// ═══════════════════════════════════════════
+const LS_SOIG = 'appcpa_soig_v1';
+
+function saveSoig() {
+  try {
+    const fields = {};
+    ['p-nom','p-prenom','p-chambre','p-interv','p-ddn','p-date','p-heure','j-heure'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) fields[id] = el.value;
+    });
+    localStorage.setItem(LS_SOIG, JSON.stringify({ state, fields }));
+  } catch(e) {}
+}
+
+function restoreSoig() {
+  try {
+    const raw = localStorage.getItem(LS_SOIG);
+    if (!raw) return;
+    const s = JSON.parse(raw);
+    if (s.state) state = s.state;
+    if (s.fields) Object.entries(s.fields).forEach(([id, val]) => {
+      const el = document.getElementById(id);
+      if (el) el.value = val;
+    });
+    if (s.fields && (s.fields['p-heure'] || s.fields['j-heure'])) calcJeune();
+  } catch(e) {}
+}
+
+// ═══════════════════════════════════════════
 // STATE
 // ═══════════════════════════════════════════
 let state = {};
@@ -268,7 +305,7 @@ function render() {
   updateProgress();
 }
 
-function toggle(id) { state[id] = !state[id]; render(); }
+function toggle(id) { state[id] = !state[id]; render(); saveSoig(); }
 function toggleSec(sid) { openSec[sid] = !openSec[sid]; render(); }
 
 function updateProgress() {
@@ -295,6 +332,7 @@ function updateProgress() {
 function resetAll() {
   if (Object.keys(state).length === 0 || confirm('Réinitialiser pour un nouveau patient ?')) {
     state = {}; openSec = { s1: true, s5: true };
+    localStorage.removeItem(LS_SOIG);
     ['p-nom','p-prenom','p-chambre','p-interv'].forEach(id => { const el = document.getElementById(id); if(el) el.value = ''; });
     ['p-ddn','p-date','p-heure','j-heure'].forEach(id => { const el = document.getElementById(id); if(el) el.value = ''; });
     document.getElementById('jeuneResult').style.display = 'none';
@@ -340,6 +378,7 @@ function calcJeune() {
 // ═══════════════════════════════════════════
 // INIT
 // ═══════════════════════════════════════════
+restoreSoig();
 render();
 </script>
 </body>
